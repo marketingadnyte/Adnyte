@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
-import { BRAND, HERO_MEDIA } from '../data/content';
+import { BRAND, HERO_MEDIA } from '../lib/content';
 import { MagneticButton } from './MagneticButton';
 
 gsap.registerPlugin(ScrollTrigger);

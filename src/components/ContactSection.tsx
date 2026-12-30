@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2, Instagram, Loader2, Mail } from 'lucide-react';
-import { BRAND, SERVICE_OPTIONS } from '../data/content';
+import { BRAND, SERVICE_OPTIONS } from '../lib/content';
 import { MagneticButton } from './MagneticButton';
 
 interface ContactSectionProps {

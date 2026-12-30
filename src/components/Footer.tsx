@@ -1,5 +1,5 @@
 import { Instagram, Mail } from 'lucide-react';
-import { BRAND } from '../data/content';
+import { BRAND } from '../lib/content';
 
 const FOOTER_LINKS = [
   { label: 'Home', href: '#home' },

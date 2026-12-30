@@ -7,7 +7,7 @@ import {
   WORK_CATEGORIES,
   type WorkCategory,
   type WorkCreation,
-} from '../data/content';
+} from '../lib/content';
 import { EditorialImage } from './EditorialImage';
 import { MagneticButton } from './MagneticButton';
 

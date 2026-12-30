@@ -5,7 +5,7 @@ import {
   EXPERIMENT_CHANNELS,
   EXPERIMENT_INSIGHT,
   EXPERIMENT_INSTAGRAM,
-} from '../data/content';
+} from '../lib/content';
 
 interface AnimatedCounterProps {
   target: number;

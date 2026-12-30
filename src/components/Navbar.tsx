@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Instagram, Menu, X } from 'lucide-react';
-import { BRAND } from '../data/content';
+import { BRAND } from '../lib/content';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },

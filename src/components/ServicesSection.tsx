@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { SERVICES, type ServiceId } from '../data/content';
+import { SERVICES, type ServiceId } from '../lib/content';
 import { BrandHubMockup, CreativeFlowMockup, LeadFlowMockup } from './ServiceMockups';
 import { MagneticButton } from './MagneticButton';
 

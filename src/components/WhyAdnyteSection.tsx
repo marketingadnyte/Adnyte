@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { PILLARS } from '../data/content';
+import { PILLARS } from '../lib/content';
 
 export function WhyAdnyteSection() {
   const shouldReduceMotion = useReducedMotion();
