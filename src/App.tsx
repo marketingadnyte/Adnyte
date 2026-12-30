@@ -23,7 +23,7 @@ export default function App() {
       setShowIntro(false);
       return;
     }
-    const timer = window.setTimeout(() => setShowIntro(false), 950);
+    const timer = window.setTimeout(() => setShowIntro(false), 650);
     return () => window.clearTimeout(timer);
   }, [shouldReduceMotion]);
 
@@ -53,14 +53,22 @@ export default function App() {
               className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F3F1ED]"
               aria-hidden="true"
             >
-              <motion.img
-                src={BRAND.logoSrc}
-                alt="ADNYTE"
-                initial={{ opacity: 0, y: 14, scale: 0.96 }}
+              <motion.picture
+                initial={{ opacity: 0, y: 12, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="h-16 w-auto mix-blend-multiply sm:h-20"
-              />
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <source type="image/webp" srcSet={BRAND.logoSrcSet} sizes="80px" />
+                <img
+                  src={BRAND.logoFallbackSrc}
+                  alt="ADNYTE"
+                  width={256}
+                  height={256}
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="h-16 w-auto mix-blend-multiply sm:h-20"
+                />
+              </motion.picture>
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}

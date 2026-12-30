@@ -1,15 +1,24 @@
+import { LOGO_MEDIA, MEDIA } from './media';
+
 export const BRAND = {
   name: 'ADNYTE',
   positioning: 'Digital Growth Studio',
   tagline: 'Your brand deserves more than just a post.',
-  logoSrc: '/assets/aistudio/ADNYTE_2059cf6a.png',
+  logoSrc: LOGO_MEDIA.src,
+  logoSrcSet: LOGO_MEDIA.srcSet,
+  logoFallbackSrc: LOGO_MEDIA.fallbackSrc,
   instagramUrl: 'https://www.instagram.com/theadnyte/',
   instagramHandle: '@theadnyte',
   email: 'marketing.adnyte@gmail.com',
 } as const;
 
 export const HERO_MEDIA = {
-  src: '/src/assets/images/hero_architectural_studio_1798627358563.jpg',
+  src: MEDIA.hero.src,
+  srcSet: MEDIA.hero.srcSet,
+  fallbackSrc: MEDIA.hero.fallbackSrc,
+  blurDataUrl: MEDIA.hero.blurDataUrl,
+  width: MEDIA.hero.width,
+  height: MEDIA.hero.height,
   alt: 'Minimalist architectural studio corridor with lime-plaster arches and sunlight shadows in monochrome',
 } as const;
 
@@ -113,6 +122,12 @@ export interface WorkCreation {
   format: string;
   description: string;
   src: string;
+  srcSet: string;
+  fallbackSrc: string;
+  blurDataUrl: string;
+  width: number;
+  height: number;
+  lightboxSrc: string;
   alt: string;
   aspectClass: string;
   spanClass: string;
@@ -135,7 +150,13 @@ export const SELECTED_CREATIONS: WorkCreation[] = [
     format: 'Restaurant Creative Concept',
     description:
       'Monochrome hospitality visual direction pairing calm typographic negative space with tactile dining imagery.',
-    src: '/src/assets/images/work_restaurant_editorial_1798627359596.jpg',
+    src: MEDIA.restaurant.src,
+    srcSet: MEDIA.restaurant.srcSet,
+    fallbackSrc: MEDIA.restaurant.fallbackSrc,
+    blurDataUrl: MEDIA.restaurant.blurDataUrl,
+    width: MEDIA.restaurant.width,
+    height: MEDIA.restaurant.height,
+    lightboxSrc: '/images/restaurant-1200.webp',
     alt: 'Minimalist fine dining table setting with ceramic plate and linen in monochrome light',
     aspectClass: 'aspect-[4/3]',
     spanClass: 'md:col-span-7',
@@ -147,7 +168,13 @@ export const SELECTED_CREATIONS: WorkCreation[] = [
     format: 'Property Promotional Design',
     description:
       'High-contrast architectural framing crafted for luxury property launches, brochures, and carousel showcases.',
-    src: '/src/assets/images/work_realestate_architecture_1798627359772.jpg',
+    src: MEDIA.realestate.src,
+    srcSet: MEDIA.realestate.srcSet,
+    fallbackSrc: MEDIA.realestate.fallbackSrc,
+    blurDataUrl: MEDIA.realestate.blurDataUrl,
+    width: MEDIA.realestate.width,
+    height: MEDIA.realestate.height,
+    lightboxSrc: '/images/realestate-1200.webp',
     alt: 'Cantilevered concrete modern residence beside reflecting pool in black and white',
     aspectClass: 'aspect-[4/3]',
     spanClass: 'md:col-span-5',
@@ -159,7 +186,13 @@ export const SELECTED_CREATIONS: WorkCreation[] = [
     format: 'Educational Marketing Creative',
     description:
       'Calm, authoritative visual storytelling designed for institutes, academies, and thought-leadership feeds.',
-    src: '/src/assets/images/work_education_editorial_1798627359889.jpg',
+    src: MEDIA.education.src,
+    srcSet: MEDIA.education.srcSet,
+    fallbackSrc: MEDIA.education.fallbackSrc,
+    blurDataUrl: MEDIA.education.blurDataUrl,
+    width: MEDIA.education.width,
+    height: MEDIA.education.height,
+    lightboxSrc: '/images/education-1200.webp',
     alt: 'Open linen-bound monograph book with fountain pen and stone paperweight in natural light',
     aspectClass: 'aspect-[4/3]',
     spanClass: 'md:col-span-4',
@@ -171,7 +204,13 @@ export const SELECTED_CREATIONS: WorkCreation[] = [
     format: 'Brand Identity Concept',
     description:
       'Blind-debossed stationery and monochrome visual language establishing unmistakable offline and digital coherence.',
-    src: '/src/assets/images/work_brand_identity_1798627361336.jpg',
+    src: MEDIA.identity.src,
+    srcSet: MEDIA.identity.srcSet,
+    fallbackSrc: MEDIA.identity.fallbackSrc,
+    blurDataUrl: MEDIA.identity.blurDataUrl,
+    width: MEDIA.identity.width,
+    height: MEDIA.identity.height,
+    lightboxSrc: '/images/identity-1200.webp',
     alt: 'Minimalist cotton paper cards, matte black envelope and packaging box on limestone',
     aspectClass: 'aspect-[4/3]',
     spanClass: 'md:col-span-4',
@@ -183,7 +222,13 @@ export const SELECTED_CREATIONS: WorkCreation[] = [
     format: 'Social Media Campaign Direction',
     description:
       'Cohesive gallery-inspired print and digital assets engineered to keep a brand immediately recognisable across feeds.',
-    src: '/src/assets/images/work_social_campaign_1798627362211.jpg',
+    src: MEDIA.campaign.src,
+    srcSet: MEDIA.campaign.srcSet,
+    fallbackSrc: MEDIA.campaign.fallbackSrc,
+    blurDataUrl: MEDIA.campaign.blurDataUrl,
+    width: MEDIA.campaign.width,
+    height: MEDIA.campaign.height,
+    lightboxSrc: '/images/campaign-1200.webp',
     alt: 'Three framed abstract monochrome prints leaning against a lime-plaster wall beside a ceramic vessel',
     aspectClass: 'aspect-[4/3]',
     spanClass: 'md:col-span-4',

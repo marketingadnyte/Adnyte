@@ -65,8 +65,11 @@ export function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+      <motion.header
+        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
           scrolled
             ? 'border-b border-[#D9D6CF] bg-[#F3F1ED]/95 backdrop-blur-sm'
             : 'border-b border-transparent bg-[#F3F1ED]/85 backdrop-blur-[2px]'
@@ -78,13 +81,20 @@ export function Navbar() {
             href="#home"
             onClick={(e) => handleLinkClick(e, '#home')}
             aria-label="ADNYTE Home"
-            className="flex shrink-0 items-center whitespace-nowrap focus-visible:outline-offset-4"
+            className="flex shrink-0 items-center whitespace-nowrap transition-opacity duration-200 hover:opacity-75 focus-visible:outline-offset-4"
           >
-            <img
-              src={BRAND.logoSrc}
-              alt="ADNYTE"
-              className="h-12 w-auto object-contain mix-blend-multiply md:h-[60px]"
-            />
+            <picture className="flex items-center">
+              <source type="image/webp" srcSet={BRAND.logoSrcSet} sizes="64px" />
+              <img
+                src={BRAND.logoFallbackSrc}
+                alt="ADNYTE"
+                width={256}
+                height={256}
+                fetchPriority="high"
+                decoding="sync"
+                className="h-12 w-auto object-contain mix-blend-multiply md:h-[60px]"
+              />
+            </picture>
           </a>
 
           {/* Zone 2: Clean single-line navigation links */}
@@ -134,7 +144,7 @@ export function Navbar() {
             </button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {/* Mobile full-height editorial drawer */}
       <AnimatePresence>

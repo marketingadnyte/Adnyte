@@ -106,6 +106,15 @@ export function BeyondTheNumbersSection() {
           </p>
         </motion.div>
 
+        <motion.div
+          aria-hidden="true"
+          initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-8 h-px w-full origin-left bg-[#171717]/20"
+        />
+
         {/* Four-card editorial grid joined by crisp hairline separators */}
         <div
           ref={gridRef}

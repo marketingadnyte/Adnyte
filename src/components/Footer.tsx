@@ -17,12 +17,19 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 border-b border-[#2C2C29] pb-14 md:grid-cols-12 md:items-end">
           {/* Brand block with uploaded logo inverted cleanly on obsidian */}
           <div className="space-y-4 md:col-span-6">
-            <a href="#home" aria-label="ADNYTE Home" className="inline-block">
-              <img
-                src={BRAND.logoSrc}
-                alt="ADNYTE"
-                className="h-12 w-auto invert mix-blend-screen md:h-14"
-              />
+            <a href="#home" aria-label="ADNYTE Home" className="inline-block transition-opacity duration-200 hover:opacity-80">
+              <picture>
+                <source type="image/webp" srcSet={BRAND.logoSrcSet} sizes="64px" />
+                <img
+                  src={BRAND.logoFallbackSrc}
+                  alt="ADNYTE"
+                  width={256}
+                  height={256}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-12 w-auto invert mix-blend-screen md:h-14"
+                />
+              </picture>
             </a>
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#AAA8A2]">
               {BRAND.positioning}

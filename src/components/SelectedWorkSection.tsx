@@ -131,6 +131,12 @@ export function SelectedWorkSection() {
                   >
                     <EditorialImage
                       src={item.src}
+                      srcSet={item.srcSet}
+                      sizes="(max-width: 767px) 100vw, 50vw"
+                      fallbackSrc={item.fallbackSrc}
+                      blurDataUrl={item.blurDataUrl}
+                      width={item.width}
+                      height={item.height}
                       alt={item.alt}
                       aspectClass="aspect-[4/3] md:aspect-[16/10]"
                       className="w-full"
@@ -186,6 +192,12 @@ export function SelectedWorkSection() {
                     >
                       <EditorialImage
                         src={item.src}
+                        srcSet={item.srcSet}
+                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                        fallbackSrc={item.fallbackSrc}
+                        blurDataUrl={item.blurDataUrl}
+                        width={item.width}
+                        height={item.height}
                         alt={item.alt}
                         aspectClass="aspect-[4/3]"
                         className="w-full"
@@ -239,6 +251,12 @@ export function SelectedWorkSection() {
                 >
                   <EditorialImage
                     src={item.src}
+                    srcSet={item.srcSet}
+                    sizes="(max-width: 767px) 100vw, 50vw"
+                    fallbackSrc={item.fallbackSrc}
+                    blurDataUrl={item.blurDataUrl}
+                    width={item.width}
+                    height={item.height}
                     alt={item.alt}
                     aspectClass="aspect-[4/3]"
                     className="w-full"
@@ -352,8 +370,13 @@ export function SelectedWorkSection() {
 
               <div className="max-h-[68vh] w-full overflow-hidden bg-[#222220]">
                 <img
-                  src={selectedItem.src}
+                  src={selectedItem.lightboxSrc}
+                  srcSet={selectedItem.srcSet}
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  width={selectedItem.width}
+                  height={selectedItem.height}
                   alt={selectedItem.alt}
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="mx-auto max-h-[68vh] w-full object-contain"
                 />

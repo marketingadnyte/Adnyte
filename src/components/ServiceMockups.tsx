@@ -1,37 +1,117 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Instagram, MessageCircle, Globe, FileSpreadsheet, Smartphone } from 'lucide-react';
+import { MEDIA } from '../lib/media';
 import { QrCodeMark } from './QrCodeMark';
 
 const CREATIVE_TILES = [
   {
-    src: '/src/assets/images/work_restaurant_editorial_1798627359596.jpg',
+    src: '/images/restaurant-480.webp',
+    fallbackSrc: MEDIA.restaurant.fallbackSrc,
+    blurDataUrl: MEDIA.restaurant.blurDataUrl,
     alt: 'Restaurant editorial visual post preview',
   },
   {
-    src: '/src/assets/images/work_brand_identity_1798627361336.jpg',
+    src: '/images/identity-480.webp',
+    fallbackSrc: MEDIA.identity.fallbackSrc,
+    blurDataUrl: MEDIA.identity.blurDataUrl,
     alt: 'Identity stationery post preview',
   },
   {
-    src: '/src/assets/images/work_realestate_architecture_1798627359772.jpg',
+    src: '/images/realestate-480.webp',
+    fallbackSrc: MEDIA.realestate.fallbackSrc,
+    blurDataUrl: MEDIA.realestate.blurDataUrl,
     alt: 'Architectural residence post preview',
   },
   {
-    src: '/src/assets/images/work_social_campaign_1798627362211.jpg',
+    src: '/images/campaign-480.webp',
+    fallbackSrc: MEDIA.campaign.fallbackSrc,
+    blurDataUrl: MEDIA.campaign.blurDataUrl,
     alt: 'Campaign print study post preview',
   },
   {
-    src: '/src/assets/images/work_education_editorial_1798627359889.jpg',
+    src: '/images/education-480.webp',
+    fallbackSrc: MEDIA.education.fallbackSrc,
+    blurDataUrl: MEDIA.education.blurDataUrl,
     alt: 'Editorial monograph post preview',
   },
   {
-    src: '/src/assets/images/hero_architectural_studio_1798627358563.jpg',
+    src: '/images/hero-640.webp',
+    fallbackSrc: MEDIA.hero.fallbackSrc,
+    blurDataUrl: MEDIA.hero.blurDataUrl,
     alt: 'Minimal studio corridor post preview',
   },
 ];
 
-export function CreativeFlowMockup() {
+function ThumbTile({
+  src,
+  fallbackSrc,
+  blurDataUrl,
+  alt,
+  index,
+}: {
+  src: string;
+  fallbackSrc: string;
+  blurDataUrl: string;
+  alt: string;
+  index: number;
+}) {
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [useFallback, setUseFallback] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
+  useEffect(() => {
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src, useFallback]);
+
+  return (
+    <motion.div
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: 0.65,
+        delay: shouldReduceMotion ? 0 : index * 0.055,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      className="group relative aspect-square overflow-hidden bg-[#E8E5DF]"
+    >
+      <img
+        src={blurDataUrl}
+        alt=""
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover blur-md transition-opacity duration-500 ${
+          loaded ? 'opacity-0' : 'opacity-100'
+        }`}
+      />
+      <img
+        ref={imgRef}
+        src={useFallback ? fallbackSrc : src}
+        alt={alt}
+        width={480}
+        height={358}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onLoad={() => setLoaded(true)}
+        onError={() => {
+          if (!useFallback) {
+            setUseFallback(true);
+            setLoaded(false);
+          }
+        }}
+        className={`relative h-full w-full object-cover transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 ${
+          loaded || shouldReduceMotion ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    </motion.div>
+  );
+}
+
+export function CreativeFlowMockup() {
   return (
     <div className="border border-[#D9D6CF] bg-[#FFFFFF] p-5 sm:p-7">
       <div className="mb-5 flex items-center justify-between border-b border-[#E5E2DC] pb-3.5 text-[11px] uppercase tracking-[0.18em] text-[#5D5B56]">
@@ -41,26 +121,7 @@ export function CreativeFlowMockup() {
 
       <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
         {CREATIVE_TILES.map((tile, idx) => (
-          <motion.div
-            key={tile.src}
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: 0.65,
-              delay: shouldReduceMotion ? 0 : idx * 0.06,
-              ease: [0.16, 1, 0.3, 1],
-            }}
-            className="group aspect-square overflow-hidden bg-[#E8E5DF]"
-          >
-            <img
-              src={tile.src}
-              alt={tile.alt}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-            />
-          </motion.div>
+          <ThumbTile key={tile.src} {...tile} index={idx} />
         ))}
       </div>
 

@@ -72,7 +72,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     </div>
 
                     <div className="space-y-2">
-                      <h3 className="text-2xl font-normal tracking-[-0.015em] text-[#171717] md:text-[30px]">
+                      <h3 className="text-2xl font-normal tracking-[-0.015em] text-[#171717] transition-opacity duration-200 hover:opacity-80 md:text-[30px]">
                         {service.title}
                       </h3>
                       <p className="font-editorial text-xl italic text-[#5D5B56]">
@@ -120,7 +120,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                               <span className="flex items-center gap-2 font-medium tabular-nums text-[#171717]">
                                 {pkg.price}
                                 <ArrowUpRight
-                                  className="h-3.5 w-3.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                                  className="h-3.5 w-3.5 opacity-0 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
                                   strokeWidth={1.5}
                                 />
                               </span>
@@ -148,10 +148,13 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                       <button
                         type="button"
                         onClick={() => onSelectService(service.id)}
-                        className="inline-flex h-11 items-center gap-3 whitespace-nowrap border border-[#171717] bg-transparent px-6 text-[11px] font-medium uppercase tracking-[0.18em] text-[#171717] transition-colors duration-200 hover:bg-[#171717] hover:text-[#F3F1ED]"
+                        className="group inline-flex h-11 items-center gap-3 whitespace-nowrap border border-[#171717] bg-transparent px-6 text-[11px] font-medium uppercase tracking-[0.18em] text-[#171717] transition-colors duration-200 hover:bg-[#171717] hover:text-[#F3F1ED] active:scale-[0.98]"
                       >
                         <span>{service.ctaLabel}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          strokeWidth={1.5}
+                        />
                       </button>
                     </MagneticButton>
                   </div>
