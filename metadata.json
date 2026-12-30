@@ -1,0 +1,6 @@
+{
+  "name": "ADNYTE — Digital Growth Studio",
+  "description": "Minimal luxury digital growth studio offering CreativeFlow content design, BrandHub digital business experiences, and LeadFlow enquiry systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
